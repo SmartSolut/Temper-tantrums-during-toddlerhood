@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" fill="#fff"/>
+  
+        <circle cx="128" cy="128" r="108" fill="#E8F8F8" stroke="#00A6A6" stroke-width="6"/>
+        <!-- growth bars -->
+        <rect x="70" y="150" width="28" height="50" rx="6" fill="#003A66"/>
+        <rect x="112" y="120" width="28" height="80" rx="6" fill="#00A6A6"/>
+        <rect x="154" y="85" width="28" height="115" rx="6" fill="#003A66"/>
+        <path d="M70 75 L186 75" stroke="#00A6A6" stroke-width="4" stroke-dasharray="6 6"/>
+        <path d="M175 60 L195 75 L175 90" fill="none" stroke="#E63946" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        
+</svg>
