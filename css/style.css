@@ -5,6 +5,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+  color-scheme: only light;
   --bg: #FAF8F4;
   --surface: #FFFFFF;
   --surface-soft: #F4F0E8;
