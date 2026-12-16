@@ -139,6 +139,7 @@
         ? "تم اختيار " + n + " من " + boxes.length
         : n + " of " + boxes.length + " checked";
       if (done) done.hidden = (n !== boxes.length);
+      wrap.classList.toggle("is-complete", n === boxes.length);
     }
     boxes.forEach(function (b) { b.addEventListener("change", update); });
     update();
