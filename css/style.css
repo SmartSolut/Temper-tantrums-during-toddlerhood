@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toddler Tantrums — Parent Guide  ·  design system v2
+   Temper Tantrums — Parent Application  ·  design system v2
    Calm editorial look: oat background · deep ink · teal green · amber accent
    Layered on Bootstrap 5 (local, vendor/). Includes gentle motion.
    ========================================================================== */
@@ -32,6 +32,9 @@
 }
 
 html { scroll-behavior: smooth; }
+
+/* The hidden attribute must beat display rules such as .stepper-dots { display: flex } */
+[hidden] { display: none !important; }
 
 body {
   font-family: var(--font-body);
@@ -484,6 +487,57 @@ a:hover { color: var(--primary); }
 }
 .chip:hover { transform: translateY(-2px); background: #D9EEE9; }
 
+/* Behaviour and duration notes */
+.note-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 768px) { .note-grid { grid-template-columns: 1fr 1fr; } }
+.note-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 1.2rem;
+  padding: 1.25rem 1.35rem; box-shadow: var(--shadow-xs); height: 100%;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s ease;
+}
+.note-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); border-color: #D6E5E1; }
+.note-card h3 { font-size: 1.12rem; margin: 0 0 .45rem; }
+.note-card p { color: var(--ink-soft); margin: 0 0 .7rem; }
+.behavior-list { display: flex; flex-wrap: wrap; gap: .45rem; margin: .2rem 0 .7rem; padding: 0; list-style: none; }
+.behavior-list li {
+  background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: .28rem .75rem; font-weight: 700; font-size: .9rem; color: var(--ink);
+}
+.duration-note {
+  display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start;
+  background: linear-gradient(160deg, #FEF8EC, var(--accent-soft));
+  border: 1px solid #F3E1BE; border-radius: 1.2rem; padding: 1.15rem 1.3rem;
+}
+.duration-note .bi { color: var(--accent-ink); font-size: 1.35rem; line-height: 1; margin-top: .15rem; }
+.duration-note p { margin: 0; color: var(--ink); }
+.page-source {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem;
+  margin-top: 1.25rem; color: var(--ink-soft); font-size: .92rem;
+}
+.page-source a { font-weight: 700; }
+.contact-box {
+  background: #fff; border: 1px solid #F0D2D2; border-radius: 1.2rem;
+  padding: 1.2rem 1.3rem; box-shadow: var(--shadow-xs);
+}
+.contact-box h3 { font-size: 1.12rem; margin: 0 0 .55rem; }
+.contact-box p, .contact-box li { color: var(--ink-soft); }
+.contact-box a.tel {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin-top: .35rem; font-family: var(--font-head); font-weight: 800;
+  color: var(--danger-dark); text-decoration: none;
+  background: var(--danger-soft); border-radius: 999px; padding: .35rem .85rem;
+}
+.contact-box a.tel:hover { color: #fff; background: var(--danger); }
+.nurse-grid { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+@media (min-width: 768px) { .nurse-grid { grid-template-columns: 1fr 1fr; } }
+.nurse-item {
+  background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+  padding: .95rem 1.05rem;
+}
+.nurse-item strong { display: block; font-family: var(--font-head); margin-bottom: .2rem; }
+.nurse-item span { color: var(--ink-soft); font-size: .96rem; }
+.strategy-card .cite { margin-top: .55rem !important; }
+
 /* --------------------------------------------------------------------------
    Interactive 5-step stepper (respond.html)
    -------------------------------------------------------------------------- */
@@ -504,6 +558,8 @@ a:hover { color: var(--primary); }
   align-items: center; gap: .75rem; margin-bottom: .9rem;
 }
 .stepper-count { font-family: var(--font-head); font-weight: 800; color: var(--primary-dark); font-size: 1.05rem; }
+/* Without JavaScript all steps are printed on the page, so hide the step counter and bar */
+html:not(.js) .stepper-count, html:not(.js) .stepper-track { display: none; }
 .stepper-dots { display: flex; gap: .5rem; flex-wrap: wrap; }
 .stepper-dots button {
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
@@ -541,7 +597,8 @@ a:hover { color: var(--primary); }
   letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink);
 }
 .step-panel .step-label .bi { font-size: 1rem; }
-.step-panel h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 900; margin: .45rem 0 .55rem; }
+.step-panel h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 900; margin: .45rem 0 .55rem; scroll-margin-top: 6rem; }
+.step-panel h3:focus { outline: none; }
 .step-panel p { color: var(--ink-soft); font-size: 1.12rem; margin: 0; }
 .step-media img {
   width: 100%; max-height: 340px; object-fit: contain;
@@ -795,11 +852,18 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 /* --------------------------------------------------------------------------
    Print
    -------------------------------------------------------------------------- */
+@page { margin: 14mm 12mm; }
+
 @media print {
   .site-nav, .site-footer .footer-meta, .to-top, .pager, .stepper-controls,
-  .stepper-dots, .skip-link, .reading-progress { display: none !important; }
+  .stepper-dots, .stepper-top, .stepper-track, .skip-link, .reading-progress { display: none !important; }
   body { background: #fff; }
   html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  /* Print all five steps of the calm plan, not only the active panel */
+  .step-panel, .step-panel[hidden] { display: grid !important; break-inside: avoid; animation: none !important; }
+  .step-panel + .step-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--line); }
+  .stepper { box-shadow: none; }
+  .stepper::before { display: none; }
   .site-footer { background: #fff; color: #000; margin-top: 1rem; }
   .site-footer a { color: #000; }
   .site-footer .footer-title, .footer-msg, .footer-brand .brand-title { color: #000; }
@@ -883,6 +947,11 @@ html[dir="rtl"] .ref-list li { padding-left: 0; padding-right: 1.6rem; }
 html[dir="rtl"] .ref-list[dir="ltr"] { text-align: left; }
 html[dir="rtl"] .ref-list[dir="ltr"] li { padding-left: 1.6rem; padding-right: 0; }
 html[dir="rtl"] .site-footer::before { background: linear-gradient(270deg, var(--primary), var(--primary-light) 45%, var(--accent)); }
+html[dir="rtl"] .duration-note { direction: rtl; }
+@media (max-width: 575.98px) {
+  .duration-note { grid-template-columns: 1fr; }
+  .contact-box a.tel { width: 100%; justify-content: center; }
+}
 
 /* --------------------------------------------------------------------------
    Expressive motion (v3) — each animation echoes the content it belongs to.
@@ -989,6 +1058,10 @@ html.js .point-row.is-visible .point-media img { animation: riseIn .7s var(--eas
 html.js [data-reveal].is-visible .chip-row .chip { animation: popIn .5s var(--ease) .28s backwards; }
 html.js [data-reveal].is-visible .chip-row .chip:nth-child(2) { animation-delay: .42s; }
 html.js [data-reveal].is-visible .chip-row .chip:nth-child(3) { animation-delay: .56s; }
+html.js [data-reveal].is-visible .chip-row .chip:nth-child(4) { animation-delay: .5s; }
+html.js [data-reveal].is-visible .chip-row .chip:nth-child(5) { animation-delay: .58s; }
+html.js [data-reveal].is-visible .chip-row .chip:nth-child(6) { animation-delay: .66s; }
+html.js [data-reveal].is-visible .chip-row .chip:nth-child(7) { animation-delay: .74s; }
 .chip .bi { transition: transform .3s var(--ease); }
 .chip:hover .bi { transform: rotate(-12deg) scale(1.12); }
 

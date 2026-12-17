@@ -1,44 +1,42 @@
-# Temper Tantrums During Toddlerhood — Parent Guide (website)
+# Temper Tantrums During Toddlerhood — Parent Application
 
-A static, responsive web app that presents the parent guide **"Temper Tantrums During Toddlerhood"** as an interactive digital guide for parents and caregivers of toddlers.
+A static, responsive educational e-application for parents and caregivers of toddlers aged 1–3 years. It explains temper tantrums, a five-step calm response, prevention, and when to seek help.
 
-Prepared by **Abeer Alrwaili** — Nursing student educational project
-Al-Zaytoonah University of Jordan — College of Nursing, Amman, Jordan
+Prepared by the **nursing student group** — College of Nursing, Al-Zaytoonah University of Jordan, Amman, Jordan.
+
+The folder name `website` is only the project folder. The product itself is an application that opens in a browser on a phone or a computer.
 
 ---
 
 ## Pages (bilingual: English + Arabic)
 
-The site is available in two languages. English pages live in the site root (left-to-right);
-the Arabic mirror lives in `ar/` with `<html lang="ar" dir="rtl">` (right-to-left).
-A language button at the top of every page (inside the mobile menu on small screens)
-switches between the two versions of the same page.
+English pages live in the application root. The Arabic pages live in `ar/` with `<html lang="ar" dir="rtl">`. A language button on every page opens the matching page in the other language.
 
 | English | Arabic (`ar/`) | Content |
 |---------|----------------|---------|
-| `index.html` | `ar/index.html` | Home: main message, quick facts, definition, guide cards |
-| `understanding.html` | `ar/understanding.html` | Section 1 — Understanding Temper Tantrums (3 facts + triggers) |
-| `respond.html` | `ar/respond.html` | Section 2 — How Parents Should Respond (interactive 5-step plan) |
-| `prevention.html` | `ar/prevention.html` | Section 3 — Prevention Strategies + quick parent checklist |
-| `help.html` | `ar/help.html` | Section 4 — When to Seek Help (red flags + quick self-check) |
-| `about.html` | `ar/about.html` | About the guide, contents, APA references, credits |
-| `404.html` | `ar/404.html` | Friendly "page not found" page (used automatically by GitHub Pages) |
+| `index.html` | `ar/index.html` | Home: audience, main message, definition, key points, clear action |
+| `understanding.html` | `ar/understanding.html` | How a tantrum looks, developmental factors, three key points, triggers, duration, nursing guidance |
+| `respond.html` | `ar/respond.html` | Interactive five-step plan and a checklist for the moment of a tantrum |
+| `prevention.html` | `ar/prevention.html` | Prevention strategies, nursing guidance, and a daily prevention checklist |
+| `help.html` | `ar/help.html` | Warning signs, urgent signs, where to ask for help, and a quick check |
+| `about.html` | `ar/about.html` | Purpose, six pages, APA 7 references, privacy, and safety |
+| `404.html` | `ar/404.html` | Page not found, with navigation, footer, and the safety statement |
 
 ## Folders
 
 ```
 website/
-├── index.html, *.html          English pages (LTR)
-├── ar/*.html                   Arabic pages (RTL, same structure and assets via ../)
-├── css/style.css               custom design system (palette, cards, stepper…) + RTL mirrors
-├── js/main.js                  stepper, checklists, quick check, reveal, text size, back-to-top
-│                               (interface messages switch to Arabic automatically on ar/ pages)
-├── vendor/bootstrap/           Bootstrap 5.3.3 LTR + bootstrap.rtl.min.css (local copies)
-├── vendor/bootstrap-icons/     Bootstrap Icons 1.11.3 (local copy)
-└── assets/img/                 optimised WebP images + SVG icons + logo (shared by both languages)
+├── index.html, *.html          English pages
+├── ar/*.html                   Arabic pages
+├── css/style.css               design system and right-to-left layout
+├── js/main.js                  stepper, checklists, quick check, text size, back to top
+├── vendor/bootstrap/           Bootstrap 5.3.3
+├── vendor/bootstrap-icons/     Bootstrap Icons
+├── vendor/fonts/               Nunito, Source Sans 3, Tajawal (self-hosted, work offline)
+└── assets/img/                 images, icons, and the university logo
 ```
 
-No build step and no server code: pure HTML, CSS and JavaScript.
+No build step and no server code: HTML, CSS, and JavaScript.
 
 ## Run locally
 
@@ -46,44 +44,31 @@ Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python -m http.server 8000
-# then visit http://localhost:8000
 ```
 
-## Publish on GitHub Pages
-
-1. Create a new **public** repository on GitHub, e.g. `temper-tantrum-guide`.
-2. Upload **the contents of this `website` folder** to the repository root
-   (so `index.html` sits at the top level, next to `css/`, `js/`, `assets/`, `vendor/`).
-3. In the repository: **Settings → Pages**.
-4. Under *Build and deployment*: Source = **Deploy from a branch**, Branch = **main**, folder = **/ (root)** → **Save**.
-5. After 1–2 minutes the site is live at:
-
-   ```
-   https://<your-github-username>.github.io/temper-tantrum-guide/
-   ```
-
-The `.nojekyll` file in this folder tells GitHub Pages to serve all files as-is.
+Then visit `http://localhost:8000`.
 
 ## Features
 
-- Bilingual English / Arabic with a language-switch button on every page: Arabic pages load Bootstrap RTL, mirror the layout (nav, cards, lists, arrows, pager, footer), use the Tajawal font, and keep reference lists in English (LTR)
-- Fully responsive (mobile-first, Bootstrap 5 grid + collapse navbar)
-- Calm, custom design: custom duotone SVG icons, soft shadows and rounded cards
-- Expressive, content-linked motion: staged header entrances, heartbeat logo, light sheen on the main-message pill, scroll-reveal with staggered delays, a floating hero image, a reading-progress bar on every page, number/icon pops when cards appear, and per-step motion in the 5-step plan (breathing for "Stay calm", gentle sway for "Keep everyone safe", slow bob for "Wait nearby", warm glow for "Reconnect and praise"). The checklist card glows when all four boxes are ticked, the red-flag band and urgent result pulse, and the safety shield wobbles gently. All motion is switched off under `prefers-reduced-motion`
-- Interactive 5-step calm plan with animated step dots (pulsing active ring), a progress bar that fills as you advance, and Previous/Next buttons
-- Quick parent checklist with live counter
-- "Quick check" self-test on the help page (amber = talk to a nurse/doctor, red = seek urgent help now) — runs only in the browser, nothing is saved or sent
-- Text-size buttons (A− / A+) in the footer, remembered on the device
-- Back-to-top button, skip-to-content link, alt text, keyboard-friendly controls
-- Print styles included; works offline for everything except the optional Google Fonts (Nunito, Source Sans 3, Tajawal)
+- Bilingual English and Arabic, with a language button on every page
+- Responsive layout for phone and computer
+- Interactive five-step plan with Previous and Next
+- Prevention checklist and response checklist, with a live counter
+- Quick check on the help page; ticks stay in the browser and are not saved or sent
+- Text-size buttons; the chosen size is saved on the device only
+- References in APA 7th edition on the About page, linked from the other pages
+- Safety statement on every page, including the page-not-found screen
 
 ## Sources (APA 7th ed.)
 
 1. American Academy of Pediatrics. (n.d.). *Temper tantrums*. HealthyChildren.org. https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Temper-Tantrums.aspx
-2. Centers for Disease Control and Prevention. (2024). *Positive parenting tips: Toddlers (1–2 years; 2–3 years)*. https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-1-2-years.html
-3. Hockenberry, M. J., Wilson, D., & Rodgers, C. C. (2021). *Wong's essentials of pediatric nursing* (11th ed.). Elsevier.
-4. Zero to Three. (n.d.). *Toddlers and challenging behavior: Why they do it and how to respond*. https://www.zerotothree.org/resource/toddlers-and-challenging-behavior-why-they-do-it-and-how-to-respond/
+2. Centers for Disease Control and Prevention. (2024a). *Positive parenting tips: Toddlers (1–2 years)*. https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-1-2-years.html
+3. Centers for Disease Control and Prevention. (2024b). *Positive parenting tips: Toddlers (2–3 years)*. https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html
+4. Hockenberry, M. J., Wilson, D., & Rodgers, C. C. (2021). *Wong's essentials of pediatric nursing* (11th ed.). Elsevier.
+5. Zero to Three. (n.d.). *Toddlers and challenging behavior: Why they do it and how to respond*. https://www.zerotothree.org/resource/toddlers-and-challenging-behavior-why-they-do-it-and-how-to-respond/
 
 ## Safety statement
 
-This material does not replace medical advice. Seek urgent help in an emergency or if your child is injured, unresponsive, or in danger.
+This material does not replace medical advice. Seek urgent help in an emergency or if your child is injured, faints, is unresponsive, or is in danger.
+
+In Saudi Arabia, the unified emergency number is 911.

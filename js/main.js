@@ -2,7 +2,7 @@
   "use strict";
 
   var root = document.documentElement;
-  root.classList.add("js");
+  root.classList.add("js-ready");
   var isAr = (root.lang || "").toLowerCase().indexOf("ar") === 0;
 
   // Footer year
@@ -96,8 +96,11 @@
     var bar = wrap.querySelector("[data-step-bar]");
     if (dotsWrap) dotsWrap.hidden = false;
     if (controls) controls.hidden = false;
+    dots.forEach(function (d, n) {
+      if (panels[n] && panels[n].id) d.setAttribute("aria-controls", panels[n].id);
+    });
     var i = 0;
-    function render() {
+    function render(moveFocus) {
       panels.forEach(function (p, n) {
         p.classList.remove("is-active");
         if (n === i) {
@@ -117,13 +120,18 @@
       if (bar) bar.style.width = (((i + 1) / panels.length) * 100) + "%";
       if (prev) prev.disabled = (i === 0);
       if (next) next.disabled = (i === panels.length - 1);
+      if (moveFocus) {
+        var head = panels[i].querySelector("h3") || panels[i];
+        if (!head.hasAttribute("tabindex")) head.setAttribute("tabindex", "-1");
+        head.focus();
+      }
     }
     dots.forEach(function (d, n) {
-      d.addEventListener("click", function () { i = n; render(); });
+      d.addEventListener("click", function () { i = n; render(true); });
     });
-    if (prev) prev.addEventListener("click", function () { if (i > 0) { i--; render(); } });
-    if (next) next.addEventListener("click", function () { if (i < panels.length - 1) { i++; render(); } });
-    render();
+    if (prev) prev.addEventListener("click", function () { if (i > 0) { i--; render(true); } });
+    if (next) next.addEventListener("click", function () { if (i < panels.length - 1) { i++; render(true); } });
+    render(false);
   });
 
   // ---------------------------------------------------------------------
@@ -170,15 +178,15 @@
       if (urgent) {
         result.className = "triage-result is-urgent";
         result.innerHTML = isAr
-          ? '<h3><i class="bi bi-exclamation-octagon-fill me-2"></i>اطلب المساعدة العاجلة الآن</h3>' +
-            "<p>لقد حددت علامة تحتاج إلى مساعدة فورية. في حال وجود خطر، أو إصابة، أو فقدان للوعي، أو إذا كان طفلك في خطر، اطلب المساعدة العاجلة الآن. هذا الدليل لا يغني عن المشورة الطبية.</p>"
+          ? '<h3><i class="bi bi-exclamation-octagon-fill me-2"></i>اطلبوا المساعدة العاجلة الآن</h3>' +
+            "<p>تم تحديد علامة تحتاج إلى مساعدة فورية. في حال وجود خطر، أو إصابة، أو إغماء، أو فقدان للوعي، اطلبوا المساعدة العاجلة الآن. هذا التطبيق لا يغني عن المشورة الطبية.</p>"
           : '<h3><i class="bi bi-exclamation-octagon-fill me-2"></i>Seek urgent help now</h3>' +
-            "<p>You ticked a sign that needs immediate help. In an emergency, or if your child is injured, unresponsive, or in danger, get urgent help now. This guide does not replace medical advice.</p>";
+            "<p>You ticked a sign that needs immediate help. In an emergency, or if your child is injured, faints, is unresponsive, or is in danger, get urgent help now. In Saudi Arabia, the emergency number is 911. This application does not replace medical advice.</p>";
       } else {
         result.className = "triage-result is-talk";
         result.innerHTML = isAr
-          ? '<h3><i class="bi bi-chat-heart-fill me-2"></i>تحدّث مع ممرضة أو طبيب</h3>' +
-            "<p>لقد حددت علامة تستحق المناقشة. الدعم المبكر يحافظ على سلامة الطفل والأسرة &mdash; احتفظ بهذه الملاحظات لعرضها في زيارتك القادمة.</p>"
+          ? '<h3><i class="bi bi-chat-heart-fill me-2"></i>تحدّثوا مع ممرضة أو طبيب</h3>' +
+            "<p>تم تحديد علامة تستحق المناقشة. الدعم المبكر يحافظ على سلامة الطفل والأسرة. يمكن تدوين هذه الملاحظات لعرضها في الزيارة القادمة لعيادة الطفل أو ممرضة المركز الصحي.</p>"
           : '<h3><i class="bi bi-chat-heart-fill me-2"></i>Talk with a nurse or doctor</h3>' +
             "<p>You ticked a sign worth discussing. Early support protects child and family wellbeing &mdash; bring these notes to your next visit.</p>";
       }
@@ -191,12 +199,5 @@
       });
     }
     update();
-  });
-
-  // ---------------------------------------------------------------------
-  // Print buttons
-  // ---------------------------------------------------------------------
-  document.querySelectorAll("[data-print]").forEach(function (btn) {
-    btn.addEventListener("click", function () { window.print(); });
   });
 })();
